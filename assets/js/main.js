@@ -11,9 +11,9 @@
     if (!target) return;
 
     const phrases = [
-      "Web Development",
-      "Digital Experiences",
-      "Scalable Websites"
+      "Websites & Ecommerce",
+      "Managed Web Hosting",
+      "Business Automation"
     ];
 
     if (reducedMotion) {
@@ -140,62 +140,6 @@
     initHashlessAnchorNavigation();
   });
 })();
-
-
-/* =====================================================
-   PRICING PLAN SWITCHER
-   ===================================================== */
-
-function initPricingSwitcher() {
-  const tabs = document.querySelectorAll("[data-pricing-tab]");
-  const panels = document.querySelectorAll("[data-pricing-panel]");
-
-  if (!tabs.length || !panels.length) return;
-
-  function activatePlan(type, moveFocus = false) {
-    tabs.forEach((tab) => {
-      const active = tab.dataset.pricingTab === type;
-
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-pressed", String(active));
-
-      if (active && moveFocus) {
-        tab.focus();
-      }
-    });
-
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.pricingPanel !== type;
-    });
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => {
-      activatePlan(tab.dataset.pricingTab);
-    });
-
-    tab.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-        return;
-      }
-
-      event.preventDefault();
-
-      const direction = event.key === "ArrowRight" ? 1 : -1;
-      const nextIndex = (index + direction + tabs.length) % tabs.length;
-
-      activatePlan(tabs[nextIndex].dataset.pricingTab, true);
-    });
-  });
-
-  activatePlan("business");
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initPricingSwitcher);
-} else {
-  initPricingSwitcher();
-}
 
 
 /* =====================================================

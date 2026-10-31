@@ -60,16 +60,16 @@ rating: {
 
   metrics: [
     {
-      value: "250+",
-      label: "Websites Optimized"
+      value: "200+",
+      label: "Websites Built & Managed"
     },
     {
-      value: "50+",
-      label: "Happy clients globally"
+      value: "350+",
+      label: "Businesses Supported"
     },
     {
       value: "150+",
-      label: "Successful migration"
+      label: "Technical Solutions Delivered"
     }
   ]
 });
